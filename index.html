@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang=en><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1">
+<title>Steady • Weekly strength log</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f4f4ed;color:#182e29;font:16px/1.5 system-ui,sans-serif}main{max-width:900px;margin:auto;padding:20px 16px 60px}header,section,nav,.row,.fields,footer{display:flex;align-items:center;justify-content:space-between;gap:10px}header{margin-bottom:20px}strong{font-size:21px;letter-spacing:-1px}strong i{color:#008267;letter-spacing:-3px;margin-right:9px}small,label,aside{font-size:13px;color:#50625d}aside{text-align:right}section{background:#113c34;color:white;padding:clamp(18px,4vw,36px);border-radius:22px;position:relative;overflow:hidden}section div{z-index:1}h1{font-size:clamp(32px,6vw,54px);letter-spacing:-.055em;margin:6px 0;line-height:1.12}b{font-size:12px;letter-spacing:1.6px;color:#cef585}svg{width:26%;max-width:170px;transform:rotate(-25deg)}nav{margin:16px 0}button,input{font:inherit;color:inherit;border:1px solid #d4dcd4;background:white;border-radius:11px;padding:10px}button,summary{cursor:pointer}nav button{flex:1;font-weight:700}nav button[aria-pressed=true]{background:#cef585;border-color:#8ec745}details{font-size:15px}summary{font-weight:600;color:#236253;padding:8px 0}p{margin:6px 0 12px}h2{letter-spacing:-.04em;margin:18px 0 2px}progress{width:100%;height:9px;accent-color:#148165}article{background:white;border:1px solid #dde2da;border-radius:16px;margin:10px 0;padding:16px 18px;display:grid;grid-template-columns:1fr 310px;gap:10px;align-items:start}h3{margin:0;font-size:17px;line-height:1.35}.row{justify-content:start}input[type=checkbox]{width:24px;height:24px;flex:none;margin:0 4px 0 0;accent-color:#16765f}article:has(:checked){background:#e7f3df}label{flex:1;font-weight:600}label:first-child{flex:1.45}input[type=number]{display:block;width:100%;margin-top:4px;font-size:17px;background:#f7f9f6;padding:8px}article summary{font-size:13px;padding:4px 0 0}footer{margin:20px 0}footer button{font-size:14px}a{color:#15614f}#guide{background:#e5ebe3;padding:4px 14px;border-radius:12px}
+@media(max-width:690px){article{grid-template-columns:1fr;padding:14px}nav{gap:4px}nav button{font-size:13px;padding:12px 2px}section{font-size:13px}svg{position:absolute;right:-15px;opacity:.32;width:34%}aside{font-size:11px;max-width:58%}}
+@media(max-width:370px){nav{display:grid;grid-template-columns:1fr 1fr}}input:user-invalid{border-color:#c22}</style>
+<main>
+<header><strong><i>///</i> Steady</strong><aside id=status role=status></aside></header>
+<section><div><b>STRENGTH &nbsp; / &nbsp; 3 DAYS + 1 OPTIONAL</b><h1>Full-body training</h1>Mon · Wed · Fri &nbsp; / &nbsp; Same lifts, shared weights</div>
+<svg viewBox="0 0 180 120" fill="#cef585" aria-hidden="true"><rect x="2" y="52" width="176" height="16" rx="5"/><rect x="18" y="28" width="17" height="64" rx="6"/><rect x="145" y="28" width="17" height="64" rx="6"/><rect x="39" y="10" width="24" height="100" rx="8"/><rect x="117" y="10" width="24" height="100" rx="8"/></svg></section>
+<nav id=days aria-label="Training days"></nav>
+<details id=guide><summary>Before lifting · Back precautions & progression</summary>
+<p>For adults cleared to resume resistance training. Check injury-specific limits with your physical therapist. Skip movements that provoke symptoms. Stop if pain increases or travels down a leg, or if numbness or weakness develops. Seek medical advice before resuming.</p>
+<p><strong>Emergency signs</strong> include new bladder or bowel problems, numbness around the groin or anus, or weakness or numbness in both legs. Seek emergency care immediately. <a href="https://www.nhs.uk/conditions/back-pain/">NHS back pain guidance</a></p>
+<p>Start with one easy set if returning from a break. Use a comfortable range and keep about 3 good reps in reserve. Breathe throughout. Rest 60–120 seconds or longer as needed. If symptoms are worse the next day, reduce the workload and consult your clinician.</p>
+<p>Once all sets feel easy for two sessions with no symptom increase, add one rep per set. After two extra reps, try the smallest weight increase and return to the original reps. For assisted pull-ups, less assistance makes the lift harder.</p></details>
+<div id=heading></div>
+<progress max=6 value=0 aria-label="Exercises completed"></progress>
+<p>Walk 5–10 minutes at an easy pace, then rehearse the first lifts with little or no load. Stop if symptoms worsen.</p>
+<div id=list></div>
+<footer><small id=count></small><button id=reset>Clear day’s checks</button></footer>
+<small>Weights are in pounds. Enter 0 for bodyweight or leave blank if unknown. Check an exercise after all sets. Your latest entries stay in this browser’s cookies for up to a year. Clearing cookies removes them.</small>
+</main>
+<script>
+const library=[
+[
+['Bench squat','Rack support · Bodyweight',8,'Hold the stable rack lightly. Sit back to a secured bench and stand without rocking. Use a shallower range if needed.'],
+['Dumbbell bench press','Flat bench · Per hand',10,'Keep feet planted and a comfortable natural arch. Lower with elbows slightly tucked. Use wall push-ups if getting into position is difficult.'],
+['Bench-supported dumbbell row','Per hand · Reps per side',10,'Support one hand and knee on the bench. Pull toward the hip without twisting. Try a standing cable row if hinging bothers you.'],
+['Glute bridge','Floor · Bodyweight',10,'With knees bent, squeeze the glutes and lift only as far as comfortable without arching. Swap for standing glute squeezes.'],
+['Dumbbell curl','Seated · Per hand',12,'Sit tall with feet flat. Keep elbows close and avoid swinging. Try alternating arms.'],
+['Pallof press','Cable · Reps per side',8,'Stand sideways to a chest-high cable. Press forward slowly without turning. Shorten the reach to reduce effort.']
+],[
+['Supported split squat','Rack support · Reps per side',8,'Hold the rack and lower a few inches in a staggered stance. Keep your torso steady. Swap for a bench sit-to-stand.'],
+['Assisted pull-up','Machine · Assistance in lb',6,'Use enough help to move without swinging or arching. Follow the machine instructions for mounting. Swap for a light high cable pulldown.'],
+['Wall push-up','Bodyweight',10,'Place hands at chest height. Bend elbows and move as one unit. Step closer to the wall to reduce effort.'],
+['Standing calf raise','Rack support · Bodyweight',12,'Hold the rack, rise slowly onto the balls of both feet and lower with control. Try seated heel raises.'],
+['Cable triceps pressdown','Cable stack',12,'Keep elbows at your sides. Straighten the arms without leaning forward. Reduce weight if your torso moves.'],
+['Bird dog','Floor · Reps per side',6,'From hands and knees reach opposite arm and leg long, keeping hips level. Start by sliding one foot back along the floor.']
+],[
+['Kettlebell bench squat','One bell · Total load',8,'Hold a light bell close to the chest and tap a stable bench. Keep the range comfortable. Use rack-supported bodyweight squats if needed.'],
+['Barbell bench press','Flat bench · Include bar',8,'Use a competent spotter or correctly set safety arms. Keep feet supported and avoid forcing an arch. Use light dumbbells or wall push-ups if the bar is too heavy.'],
+['Single-arm cable row','Cable · Reps per side',10,'Stand in a staggered stance facing a chest-high pulley. Row without rotating or leaning back. Use a lighter load or a bench-supported row.'],
+['Standing hip abduction','Rack support · Reps per side',10,'Hold the rack and lift one leg slightly sideways without leaning. Keep toes forward. Try sliding the foot out instead.'],
+['Dumbbell lateral raise','Seated · Per hand',10,'With soft elbows, raise light weights slightly forward of your sides to a comfortable height. Try without weights.'],
+['Heel slide','Floor · Reps per side',8,'Lie on your back with knees bent. Slowly slide one heel away and back while keeping your trunk still. Shorten the slide if needed.']
+]];
+const [A,B,C]=library;
+A[0][1]='Rack support · Optional kettlebell';
+A[0][3]+=' Once this is easy and cleared, you can use a light kettlebell held at your chest instead of rack support. Enter total load.';
+const full=[A[0],A[1],A[2],A[3],B[1],A[5]],plans=[full,full,full,[A[4],B[4],C[4],B[3],C[3],B[5]]]; 
+const el=id=>document.getElementById(id),names=['Monday','Wednesday','Friday','Extras'],path=location.pathname.replace(/[^/]*$/,''),key='steadyV2_'+encodeURIComponent(path)+'=',read=()=>document.cookie.split('; ').find(c=>c.startsWith(key))?.slice(key.length);
+let day=0,data=plans.map(p=>p.map(x=>['',p===plans[3]?1:2,x[2],false]));
+try{let saved=JSON.parse(decodeURIComponent(read()));if(saved.length===4&&saved.every(p=>p.length===6&&p.every(r=>Array.isArray(r)&&r.length===4)))data=saved}catch{}
+function save(){
+try{const value=encodeURIComponent(JSON.stringify(data));document.cookie=key+value+'; Path='+path+'; Max-Age=31536000; SameSite=Lax'+(location.protocol==='https:'?'; Secure':'');if(read()!==value||location.protocol==='file:')throw Error();el('status').textContent='✓ Saved in browser cookies'}
+catch{el('status').textContent='Saving unavailable. Open on GitHub Pages and allow cookies.'}}
+function progress(){let n=data[day].filter(r=>r[3]).length;document.querySelector('progress').value=n;el('count').textContent=n+' of 6 exercises complete'}
+function show(d){
+day=d;el('days').replaceChildren();names.forEach((name,i)=>{let b=document.createElement('button');b.textContent=name;b.setAttribute('aria-pressed',i===d);b.onclick=()=>show(i);el('days').append(b)});
+el('heading').innerHTML='<h2>0'+(d+1)+' &nbsp;'+(d===3?'Supplementary work':'Full body')+'</h2><small>'+(d===3?'Saturday · Optional. Start with one easy set. Skip if still recovering.':'Same routine every lifting day. Edits apply to all three days. Checks are separate.')+'</small>';
+el('list').replaceChildren();
+plans[d].forEach(([name,note,reps,cue],i)=>{
+let row=data[d===3?3:0][i],card=document.createElement('article');
+card.innerHTML='<div><div class=row><input type=checkbox><div><h3>'+name+'</h3><small>'+note+'</small></div></div><details><summary>Form & options</summary><p>'+cue+'</p>Target · '+(d===3?1:2)+' × '+reps+' reps</details></div><div class=fields></div>';
+let check=card.querySelector('input');check.checked=data[d][i][3];check.setAttribute('aria-label','Complete '+name);check.onchange=()=>{data[d][i][3]=check.checked;progress();save()};
+[d!==3&&i===4?'Assist (lb)':'Weight (lb)','Sets','Reps'].forEach((title,j)=>{
+let label=document.createElement('label'),input=document.createElement('input');label.textContent=title;input.type='number';input.min=j?1:0;input.max=j?999:9999;input.step=j?1:'any';input.inputMode=j?'numeric':'decimal';input.placeholder='—';input.value=row[j];input.required=!!j;input.setAttribute('aria-label',name+' '+title);
+input.oninput=()=>{if(!input.validity.valid){el('status').textContent='Check the highlighted number';return}row[j]=input.value===''?'':Number(input.value);save()};
+input.onblur=()=>{if(!input.validity.valid){input.value=row[j];save()}};
+label.append(input);card.querySelector('.fields').append(label)});
+el('list').append(card)});progress()}
+el('reset').onclick=()=>{data[day].forEach(r=>r[3]=false);show(day);save()};show(({3:1,5:2,6:3})[new Date().getDay()]||0);save();
+</script></html>
