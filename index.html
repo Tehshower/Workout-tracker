@@ -13,8 +13,8 @@
 <details id=guide><summary>Before lifting · Back precautions & progression</summary>
 <p>For adults cleared to resume resistance training. Check injury-specific limits with your physical therapist. Skip movements that provoke symptoms. Stop if pain increases or travels down a leg, or if numbness or weakness develops. Seek medical advice before resuming.</p>
 <p><strong>Emergency signs</strong> include new bladder or bowel problems, numbness around the groin or anus, or weakness or numbness in both legs. Seek emergency care immediately. <a href="https://www.nhs.uk/conditions/back-pain/">NHS back pain guidance</a></p>
-<p>Start with one easy set if returning from a break. Use a comfortable range and keep about 3 good reps in reserve. Breathe throughout. Rest 60–120 seconds or longer as needed. If symptoms are worse the next day, reduce the workload and consult your clinician.</p>
-<p>Once all sets feel easy for two sessions with no symptom increase, add one rep per set. After two extra reps, try the smallest weight increase and return to the original reps. For assisted pull-ups, less assistance makes the lift harder.</p></details>
+<p>These are working targets. Start with one easy set if returning from a break. Use a comfortable range and keep about 3 good reps in reserve. Breathe throughout. Rest 60–120 seconds or longer as needed. If symptoms are worse the next day, reduce the workload and consult your clinician.</p>
+<p>Once all sets feel easy for two sessions with no symptom increase, add one rep per set within the listed range. At the top of the listed range, try the smallest weight increase and return to the low end of the range. For assisted pull-ups, less assistance makes the lift harder.</p></details>
 <div id=heading></div>
 <progress max=6 value=0 aria-label="Exercises completed"></progress>
 <p>Walk 5–10 minutes at an easy pace, then rehearse the first lifts with little or no load. Stop if symptoms worsen.</p>
@@ -23,47 +23,59 @@
 <small>Weights are in pounds. Enter 0 for bodyweight or leave blank if unknown. Check an exercise after all sets. Your latest entries stay in this browser’s cookies for up to a year. Clearing cookies removes them.</small>
 </main>
 <script>
-const library=[
-[
-['Bench squat','Rack support · Bodyweight',8,'Hold the stable rack lightly. Sit back to a secured bench and stand without rocking. Use a shallower range if needed.'],
-['Dumbbell bench press','Flat bench · Per hand',10,'Keep feet planted and a comfortable natural arch. Lower with elbows slightly tucked. Use wall push-ups if getting into position is difficult.'],
-['Bench-supported dumbbell row','Per hand · Reps per side',10,'Support one hand and knee on the bench. Pull toward the hip without twisting. Try a standing cable row if hinging bothers you.'],
-['Glute bridge','Floor · Bodyweight',10,'With knees bent, squeeze the glutes and lift only as far as comfortable without arching. Swap for standing glute squeezes.'],
-['Dumbbell curl','Seated · Per hand',12,'Sit tall with feet flat. Keep elbows close and avoid swinging. Try alternating arms.'],
-['Pallof press','Cable · Reps per side',8,'Stand sideways to a chest-high cable. Press forward slowly without turning. Shorten the reach to reduce effort.']
-],[
-['Supported split squat','Rack support · Reps per side',8,'Hold the rack and lower a few inches in a staggered stance. Keep your torso steady. Swap for a bench sit-to-stand.'],
-['Assisted pull-up','Machine · Assistance in lb',6,'Use enough help to move without swinging or arching. Follow the machine instructions for mounting. Swap for a light high cable pulldown.'],
-['Wall push-up','Bodyweight',10,'Place hands at chest height. Bend elbows and move as one unit. Step closer to the wall to reduce effort.'],
-['Standing calf raise','Rack support · Bodyweight',12,'Hold the rack, rise slowly onto the balls of both feet and lower with control. Try seated heel raises.'],
-['Cable triceps pressdown','Cable stack',12,'Keep elbows at your sides. Straighten the arms without leaning forward. Reduce weight if your torso moves.'],
-['Bird dog','Floor · Reps per side',6,'From hands and knees reach opposite arm and leg long, keeping hips level. Start by sliding one foot back along the floor.']
-],[
-['Kettlebell bench squat','One bell · Total load',8,'Hold a light bell close to the chest and tap a stable bench. Keep the range comfortable. Use rack-supported bodyweight squats if needed.'],
-['Barbell bench press','Flat bench · Include bar',8,'Use a competent spotter or correctly set safety arms. Keep feet supported and avoid forcing an arch. Use light dumbbells or wall push-ups if the bar is too heavy.'],
-['Single-arm cable row','Cable · Reps per side',10,'Stand in a staggered stance facing a chest-high pulley. Row without rotating or leaning back. Use a lighter load or a bench-supported row.'],
-['Standing hip abduction','Rack support · Reps per side',10,'Hold the rack and lift one leg slightly sideways without leaning. Keep toes forward. Try sliding the foot out instead.'],
-['Dumbbell lateral raise','Seated · Per hand',10,'With soft elbows, raise light weights slightly forward of your sides to a comfortable height. Try without weights.'],
-['Heel slide','Floor · Reps per side',8,'Lie on your back with knees bent. Slowly slide one heel away and back while keeping your trunk still. Shorten the slide if needed.']
-]];
-const [A,B,C]=library;
-A[0][1]='Rack support · Optional kettlebell';
-A[0][3]+=' Once this is easy and cleared, you can use a light kettlebell held at your chest instead of rack support. Enter total load.';
-const full=[A[0],A[1],A[2],A[3],B[1],A[5]],plans=[full,full,full,[A[4],B[4],C[4],B[3],C[3],B[5]]]; 
-const el=id=>document.getElementById(id),names=['Monday','Wednesday','Friday','Extras'],path=location.pathname.replace(/[^/]*$/,''),key='steadyV2_'+encodeURIComponent(path)+'=',read=()=>document.cookie.split('; ').find(c=>c.startsWith(key))?.slice(key.length);
-let day=0,data=plans.map(p=>p.map(x=>['',p===plans[3]?1:2,x[2],false]));
-try{let saved=JSON.parse(decodeURIComponent(read()));if(saved.length===4&&saved.every(p=>p.length===6&&p.every(r=>Array.isArray(r)&&r.length===4)))data=saved}catch{}
+// Name, equipment, minimum reps, cue, sets, upper reps, previous day and index
+const full=[
+['Goblet squat to bench','One bell · Total load',8,'Hold a light kettlebell close to your chest. Tap a stable bench without rocking. Start with rack-supported bodyweight squats if needed.',2,12,0,0],
+['Flat dumbbell bench press','Flat bench · Per hand',8,'Keep feet supported and lower with elbows slightly tucked. Avoid forcing an arch. Try wall push-ups if needed.',2,12,0,1],
+['Incline dumbbell press','Low incline · Per hand',8,'Use a stable adjustable bench at a low incline. Keep your back supported and wrists over elbows. Skip if the bench is fixed flat.',2,12],
+['Chest-supported dumbbell row','Incline bench · Per hand',8,'Rest your chest on the pad and draw elbows back without lifting your torso. With a flat bench, use a single-arm supported row. Recheck your load when changing variations.',3,12],
+['Assisted pull-up','Machine · Assistance in lb',6,'Use enough assistance to avoid swinging. Follow machine instructions for mounting. Try a light cable pulldown if needed.',2,10,0,4],
+['Glute bridge','Floor · Bodyweight',12,'Squeeze the glutes and lift only as far as comfortable without arching. Try standing glute squeezes instead.',2,15,0,3],
+['Seated dumbbell lateral raise','Light dumbbells · Per hand',12,'Sit with back support. With soft elbows lift slightly forward of your sides up to shoulder height or less. Lower slowly without swinging. Start unloaded if needed.',2,15,3,2],
+['Seated dumbbell curl','Palms up · Per hand',10,'Keep elbows near your sides and back supported. Curl without rocking. Try alternating arms.',2,12,3,0],
+['Seated hammer curl','Palms facing in · Per hand',10,'Keep thumbs up, wrists straight and elbows still. Use light weights and lower slowly.',2,12],
+['Cable triceps pushdown','Cable stack',10,'Keep elbows at your sides and extend without leaning. Reduce the load if your torso moves.',2,15,3,1],
+['Pallof press','Cable · Reps per side',10,'Stand sideways to a chest-high pulley. Press forward without rotating. Shorten the reach if needed.',2,10,0,5]
+];
+const extras=[
+['Cable face pull','Cable rope',12,'Pull a light rope toward your face without leaning back. Keep shoulders relaxed.',3,15],
+['Chest-supported reverse fly','Incline bench · Per hand',12,'Support your chest and open your arms with elbows soft. Use a short range and light weights.',2,15],
+['Standing calf raise','Rack support · Bodyweight',15,'Hold the rack and raise both heels slowly. Lower with control.',3,20,3,3],
+['Standing hip abduction','Rack support · Reps per side',12,'Hold the rack, keep toes forward and lift one leg sideways without leaning.',2,15,3,4],
+['Bird dog','Floor · Reps per side',8,'From hands and knees reach opposite arm and leg long without twisting. Start with a foot slide.',2,8,3,5],
+['Dead bug','Floor · Reps per side',8,'Lie on your back with knees bent. Slowly lower one heel at a time while keeping your trunk steady. Try heel slides first.',2,8]
+];
+const plans=[full,full,full,extras];
+const el=id=>document.getElementById(id),names=['Monday','Wednesday','Friday','Extras'],path=location.pathname.replace(/[^/]*$/,''),key='steadyV3_'+encodeURIComponent(path)+'=',read=(k=key)=>document.cookie.split('; ').find(c=>c.startsWith(k))?.slice(k.length);
+let day=0,data=plans.map(p=>p.map(x=>['',x[4],x[2],false]));
+try{
+const saved=JSON.parse(decodeURIComponent(read()));
+if(saved.length===4&&saved.every((p,d)=>p.length===plans[d].length&&p.every(r=>Array.isArray(r)&&r.length===4)))data=saved
+}catch{}
+try{
+if(!read()){
+const old=JSON.parse(decodeURIComponent(read(key.replace('V3','V2'))));
+plans.forEach((p,d)=>p.forEach((x,i)=>{
+const [src,j]=x.slice(6);
+if(src===undefined)return;
+const [weight,sets,reps]=old[src][j];
+const oldDefault=src===3?1:2;
+const oldReps=[[8,10,10,10,6,8],[],[],[12,12,10,12,10,6]][src][j];
+data[d][i]=[weight,sets===oldDefault?x[4]:sets,reps===oldReps?x[2]:reps,src===(d===3?3:0)&&!!old[d][j][3]];
+}))
+}
+}catch{}
 function save(){
 try{const value=encodeURIComponent(JSON.stringify(data));document.cookie=key+value+'; Path='+path+'; Max-Age=31536000; SameSite=Lax'+(location.protocol==='https:'?'; Secure':'');if(read()!==value||location.protocol==='file:')throw Error();el('status').textContent='✓ Saved in browser cookies'}
 catch{el('status').textContent='Saving unavailable. Open on GitHub Pages and allow cookies.'}}
-function progress(){let n=data[day].filter(r=>r[3]).length;document.querySelector('progress').value=n;el('count').textContent=n+' of 6 exercises complete'}
+function progress(){let n=data[day].filter(r=>r[3]).length;document.querySelector('progress').max=plans[day].length;document.querySelector('progress').value=n;el('count').textContent=n+' of '+plans[day].length+' exercises complete'}
 function show(d){
 day=d;el('days').replaceChildren();names.forEach((name,i)=>{let b=document.createElement('button');b.textContent=name;b.setAttribute('aria-pressed',i===d);b.onclick=()=>show(i);el('days').append(b)});
-el('heading').innerHTML='<h2>0'+(d+1)+' &nbsp;'+(d===3?'Supplementary work':'Full body')+'</h2><small>'+(d===3?'Saturday · Optional. Start with one easy set. Skip if still recovering.':'Same routine every lifting day. Edits apply to all three days. Checks are separate.')+'</small>';
+el('heading').innerHTML='<h2>0'+(d+1)+' &nbsp;'+(d===3?'Supplementary work':'Full body')+'</h2><small>'+(d===3?'Saturday · Optional. These are working targets. Start with one easy set. Skip if still recovering.':'Same routine every lifting day. Edits apply to all three days. Checks are separate.')+'</small>';
 el('list').replaceChildren();
-plans[d].forEach(([name,note,reps,cue],i)=>{
+plans[d].forEach(([name,note,reps,cue,sets,upper],i)=>{
 let row=data[d===3?3:0][i],card=document.createElement('article');
-card.innerHTML='<div><div class=row><input type=checkbox><div><h3>'+name+'</h3><small>'+note+'</small></div></div><details><summary>Form & options</summary><p>'+cue+'</p>Target · '+(d===3?1:2)+' × '+reps+' reps</details></div><div class=fields></div>';
+card.innerHTML='<div><div class=row><input type=checkbox><div><h3>'+name+'</h3><small>'+note+' · '+sets+' × '+reps+(upper>reps?'–'+upper:'')+'</small></div></div><details><summary>Form & options</summary><p>'+cue+'</p></details></div><div class=fields></div>';
 let check=card.querySelector('input');check.checked=data[d][i][3];check.setAttribute('aria-label','Complete '+name);check.onchange=()=>{data[d][i][3]=check.checked;progress();save()};
 [d!==3&&i===4?'Assist (lb)':'Weight (lb)','Sets','Reps'].forEach((title,j)=>{
 let label=document.createElement('label'),input=document.createElement('input');label.textContent=title;input.type='number';input.min=j?1:0;input.max=j?999:9999;input.step=j?1:'any';input.inputMode=j?'numeric':'decimal';input.placeholder='—';input.value=row[j];input.required=!!j;input.setAttribute('aria-label',name+' '+title);
